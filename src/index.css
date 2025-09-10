@@ -1,0 +1,181 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Smart Agriculture Dashboard Design System */
+
+@layer base {
+  :root {
+    /* Agriculture-inspired color palette */
+    --background: 120 20% 98%;
+    --foreground: 120 15% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 120 15% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 120 15% 15%;
+
+    /* Primary: Rich agricultural green */
+    --primary: 135 60% 35%;
+    --primary-foreground: 0 0% 98%;
+    --primary-glow: 135 45% 45%;
+
+    /* Secondary: Warm earth tone */
+    --secondary: 30 25% 92%;
+    --secondary-foreground: 120 15% 15%;
+
+    --muted: 120 15% 95%;
+    --muted-foreground: 120 10% 45%;
+
+    /* Accent: Fresh plant green */
+    --accent: 110 50% 50%;
+    --accent-foreground: 0 0% 98%;
+
+    /* System colors */
+    --destructive: 0 75% 55%;
+    --destructive-foreground: 0 0% 98%;
+    --warning: 45 90% 55%;
+    --warning-foreground: 0 0% 98%;
+    --success: 135 60% 45%;
+    --success-foreground: 0 0% 98%;
+
+    --border: 120 15% 88%;
+    --input: 120 15% 95%;
+    --ring: 135 60% 35%;
+
+    --radius: 0.75rem;
+
+    /* Agriculture-specific gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-glow)));
+    --gradient-earth: linear-gradient(135deg, hsl(30 40% 85%), hsl(25 35% 75%));
+    --gradient-sky: linear-gradient(135deg, hsl(200 80% 90%), hsl(210 70% 85%));
+    --gradient-nature: linear-gradient(135deg, hsl(var(--accent)), hsl(var(--primary)));
+
+    /* Shadows */
+    --shadow-card: 0 4px 16px -2px hsl(var(--primary) / 0.1);
+    --shadow-glow: 0 0 20px hsl(var(--primary-glow) / 0.3);
+    --shadow-soft: 0 2px 8px -2px hsl(120 15% 15% / 0.1);
+
+    /* Transitions */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    background: linear-gradient(135deg, hsl(var(--background)), hsl(120 25% 96%));
+    min-height: 100vh;
+  }
+}
+
+@layer components {
+  /* Agriculture Dashboard Components */
+  .dashboard-card {
+    @apply bg-card rounded-xl border border-border/50 p-6 shadow-[var(--shadow-card)] transition-[var(--transition-smooth)] hover:shadow-[var(--shadow-glow)];
+  }
+  
+  .sensor-card {
+    @apply dashboard-card bg-gradient-to-br from-card to-muted/30;
+  }
+  
+  .control-card {
+    @apply dashboard-card bg-gradient-to-br from-primary/5 to-accent/5 border-primary/20;
+  }
+  
+  .weather-card {
+    @apply dashboard-card bg-[var(--gradient-sky)] text-foreground;
+  }
+  
+  .pump-button-on {
+    @apply bg-[var(--gradient-nature)] text-primary-foreground shadow-[var(--shadow-glow)] hover:scale-105 transition-[var(--transition-bounce)];
+  }
+  
+  .pump-button-off {
+    @apply bg-muted text-muted-foreground border-2 border-destructive/30 hover:border-destructive hover:text-destructive transition-[var(--transition-smooth)];
+  }
+  
+  .nav-button {
+    @apply flex items-center gap-2 px-4 py-2 rounded-lg bg-card/80 backdrop-blur-sm border border-border/50 text-foreground hover:bg-primary/10 hover:border-primary/30 transition-[var(--transition-smooth)];
+  }
+  
+  .sensor-value {
+    @apply text-3xl font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent;
+  }
+  
+  .threshold-slider {
+    @apply w-full h-2 bg-muted rounded-lg appearance-none cursor-pointer;
+  }
+  
+  .threshold-slider::-webkit-slider-thumb {
+    @apply appearance-none w-6 h-6 bg-[var(--gradient-primary)] rounded-full cursor-pointer shadow-[var(--shadow-soft)] border-2 border-background;
+  }
+  
+  .gallery-thumbnail {
+    @apply w-20 h-20 rounded-lg object-cover cursor-pointer border-2 border-transparent hover:border-primary transition-[var(--transition-smooth)] opacity-70 hover:opacity-100;
+  }
+  
+  .gallery-thumbnail-active {
+    @apply border-primary opacity-100 shadow-[var(--shadow-glow)];
+  }
+}
